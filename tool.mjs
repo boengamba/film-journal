@@ -11,3 +11,8 @@ export function parse(text) {
   });
 }
 
+export function index(records) {
+  return [...records].sort((a, b) => a.sleeve.localeCompare(b.sleeve) || a.frame - b.frame)
+    .map(item => item.sleeve + ' / ' + item.frame + ' | ' + item.stock + ' | ' + item.note).join('\n');
+}
+
