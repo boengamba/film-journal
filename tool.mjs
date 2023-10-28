@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 
 export function parse(text) {
@@ -16,3 +17,6 @@ export function index(records) {
     .map(item => item.sleeve + ' / ' + item.frame + ' | ' + item.stock + ' | ' + item.note).join('\n');
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(index(parse(readFileSync(process.argv[2], 'utf8'))));
+}
